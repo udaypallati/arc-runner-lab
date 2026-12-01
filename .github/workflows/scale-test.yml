@@ -1,0 +1,20 @@
+name: ARC Scale Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  load:
+    runs-on: my-runners
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - name: Identify the runner
+        run: |
+          echo "shard ${{ matrix.shard }}"
+          echo "pod hostname: $(hostname)"
+      - name: Simulate build work
+        run: sleep 45
+      - name: Done
+        run: echo "shard ${{ matrix.shard }} finished"
